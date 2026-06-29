@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jafariya Scouts</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+<h1>JAFARIYA SCOUTS</h1>
+<p>Official QR Verification System</p>
+
+<input type="text" id="search" placeholder="Enter Scout ID">
+
+<button onclick="searchMember()">Verify</button>
+
+<div id="result"></div>
+
+</div>
+<script>
+const params = new URLSearchParams(window.location.search);
+const scoutId = params.get("id");
+
+if (scoutId) {
+  window.onload = function () {
+    document.getElementById("search").value = scoutId;
+    searchMember();
+  }
+}
+</script>
+<script src="script.js"></script>
+
+</body>
+</html>
